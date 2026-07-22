@@ -5,7 +5,7 @@
 - **Public sources only.** Every row carries a link to council minutes,
   a Legistar record, a procurement tender, or news reporting that quotes
   the figure directly. Nothing is estimated or reconstructed.
-- **Contract vs. estimate vs. study, always labeled.** The `amount_type`
+- **Contract vs. estimate vs. study, always labeled.** The `qualifier`
   column distinguishes: a signed contract; a contract later terminated
   (Ocala's renewal, after a separate safety incident); a combined-scope
   contract (Destin's drone+fireworks package); a jointly-funded contract
@@ -15,6 +15,19 @@
   (Coventry, UK); a reported estimate that is not yet a signed contract
   (Long Beach); and one market-study context row that is not an
   individual transaction (SPH Engineering).
+- **Cross-referencing against The Fleet Operator Directory is part of the
+  sourcing playbook, not a one-time pass.** Six rows (Sterling Heights MI,
+  SeaTac WA, Eden Prairie MN, Flagstaff AZ, Sunnyvale CA, South Pasadena
+  CA) were found by searching for additional public contracts under the
+  names of operators already verified for the directory — a faster path
+  to real rows than searching blind. Worth repeating each quarterly
+  refresh as the directory's own roster grows.
+- **Bid pricing, not yet awarded, is labeled and left numerically blank
+  rather than guessed at.** South Pasadena, CA submitted three priced
+  fleet-size tiers (150/$45,000, 350/$105,000, 500/$150,000 — all three
+  price out to exactly $300/drone) as part of a procurement process with
+  no confirmed award outcome; `fleet_size` and `amount_usd` are empty,
+  with the tiers recorded in `notes`.
 - **Rows without a citable primary source were dropped, not padded in.**
   Additional shows surfaced during research — Poulsbo WA, Park City UT,
   Tucson AZ, SeaWorld San Diego, Vivid Sydney, Blackpool's Stanley Park

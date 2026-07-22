@@ -3,6 +3,12 @@
 machine-readable assets/data/contracts.json. Read-only against data/ --
 never edits the source CSV. Run standalone (python scripts/export_data.py)
 or imported by build.py.
+
+Schema note: fleet_size, amount_usd, amount_original, and per_drone_usd
+are pure numbers in the CSV/JSON (empty string when unknown) -- no "~",
+no ranges, no embedded text. Approximation and every other caveat live in
+fleet_size_approx (y/n) and the free-text notes column, never inside a
+numeric field.
 """
 from __future__ import annotations
 
@@ -17,61 +23,85 @@ OUT_DIR = ROOT / "assets" / "data"
 
 DASH = "—"
 
-AMOUNT_TYPE_LABELS = {
-    "contract": "Contract",
-    "contract — later terminated": "Contract (later terminated)",
-    "contract — combined scope": "Contract (combined scope)",
-    "contract — jointly funded": "Contract (jointly funded)",
-    "contract — cost estimate in flux": "Contract (cost in flux)",
-    "grant — partial funding, not full contract value": "Partial grant",
-    "public procurement tender": "Public tender",
-    "reported estimate, not a contract": "Reported estimate",
-    "market study — not a contract": "Market study",
+QUALIFIER_TAG_CLASS = {
+    "contract": "flag-n",
+    "ceiling": "flag-unknown",
+    "terminated": "flag-unknown",
+    "annualized": "flag-unknown",
+    "combined_scope": "flag-unknown",
+    "partial_grant": "flag-unknown",
+    "jointly_funded": "flag-unknown",
+    "cost_evolved": "flag-unknown",
+    "tender_band": "flag-unknown",
+    "estimate": "flag-y",
+    "market_study": "flag-unknown",
 }
 
 
 def read_contracts() -> list[dict]:
     path = DATA_DIR / "contracts.csv"
     with path.open(encoding="utf-8") as f:
-        return list(csv.DictReader(f))
+        rows = list(csv.DictReader(f))
+    for r in rows:
+        for key in ("fleet_size", "amount_usd", "amount_original", "per_drone_usd"):
+            r[key] = int(r[key]) if r[key] not in (None, "") else None
+    return rows
 
 
 def _esc(v) -> str:
     return html.escape(str(v)) if v not in (None, "") else DASH
 
 
+def fmt_amount(r: dict) -> str:
+    if r["currency"] == "USD":
+        return f"${r['amount_usd']:,}" if r["amount_usd"] is not None else DASH
+    symbol = {"AUD": "A$", "GBP": "£"}.get(r["currency"], r["currency"] + " ")
+    return f"{symbol}{r['amount_original']:,}" if r["amount_original"] is not None else DASH
+
+
+def fmt_fleet(r: dict) -> str:
+    if r["fleet_size"] is None:
+        return DASH
+    prefix = "~" if r["fleet_size_approx"] == "y" else ""
+    # the "~" here is a display-only glyph applied at render time -- the
+    # underlying fleet_size field in the CSV/JSON stays a clean integer.
+    return f"{prefix}{r['fleet_size']:,}"
+
+
+def fmt_per_drone(r: dict) -> str:
+    return f"${r['per_drone_usd']:,}" if r["per_drone_usd"] is not None else DASH
+
+
 def render_rows(rows: list[dict]) -> str:
     out = []
     for r in rows:
-        atype = r["amount_type"]
-        atype_short = atype.split(" — ")[0].split(" (")[0]
         search_blob = html.escape(
-            f"{r['buyer_event']} {r['location']} {r['vendor']} {r['whats_included']}"
+            f"{r['event']} {r['location']} {r['vendor']} {r['notes']}"
         ).lower()
+        tag_class = QUALIFIER_TAG_CLASS.get(r["qualifier"], "flag-unknown")
+        note_attr = html.escape(r["notes"], quote=True)
         out.append(
-            "  <tr data-type=\"{atype_code}\" data-search=\"{search}\">"
-            "<td>{date}</td>"
-            "<td>{buyer}</td>"
-            "<td>{location}</td>"
-            "<td>{fleet}</td>"
+            "  <tr data-type=\"{qualifier}\" data-search=\"{search}\">"
+            "<td class=\"amount\">{fleet}</td>"
             "<td class=\"amount\">{amount}</td>"
             "<td class=\"amount\">{per_drone}</td>"
-            "<td><span class=\"src-tag\">{atype_label}</span></td>"
+            "<td>{location}</td>"
+            "<td>{date}</td>"
+            "<td><span class=\"flag-pill {tag_class}\" title=\"{note}\">{qualifier_label}</span></td>"
             "<td>{vendor}</td>"
-            "<td class=\"desc\">{included}</td>"
             "<td><a href=\"{url}\" target=\"_blank\" rel=\"noopener\">source</a></td>"
             "</tr>".format(
-                atype_code=html.escape(atype_short.lower().replace(" ", "_")),
+                qualifier=html.escape(r["qualifier"]),
                 search=search_blob,
-                date=_esc(r["date"]),
-                buyer=_esc(r["buyer_event"]),
+                fleet=fmt_fleet(r),
+                amount=fmt_amount(r),
+                per_drone=fmt_per_drone(r),
                 location=_esc(r["location"]),
-                fleet=_esc(r["fleet_size"]),
-                amount=_esc(r["amount_display"]),
-                per_drone=_esc(r["per_drone_display"]),
-                atype_label=html.escape(AMOUNT_TYPE_LABELS.get(atype, atype)),
+                date=_esc(r["date"]),
+                tag_class=tag_class,
+                note=note_attr,
+                qualifier_label=html.escape(r["qualifier_label"]),
                 vendor=_esc(r["vendor"]),
-                included=_esc(r["whats_included"]),
                 url=html.escape(r["source_url"]),
             )
         )
@@ -79,14 +109,12 @@ def render_rows(rows: list[dict]) -> str:
 
 
 def render_type_options(rows: list[dict]) -> str:
-    codes = sorted({r["amount_type"].split(" — ")[0].split(" (")[0].lower().replace(" ", "_") for r in rows})
-    label_by_code = {}
+    seen = {}
     for r in rows:
-        atype = r["amount_type"]
-        code = atype.split(" — ")[0].split(" (")[0].lower().replace(" ", "_")
-        label_by_code[code] = AMOUNT_TYPE_LABELS.get(atype, atype).split(" (")[0]
+        seen.setdefault(r["qualifier"], r["qualifier_label"])
     return "\n".join(
-        f'      <option value="{c}">{html.escape(label_by_code.get(c, c))}</option>' for c in codes
+        f'      <option value="{html.escape(code)}">{html.escape(label)}</option>'
+        for code, label in sorted(seen.items(), key=lambda kv: kv[1])
     )
 
 

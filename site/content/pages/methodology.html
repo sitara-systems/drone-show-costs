@@ -25,16 +25,31 @@ url: /methodology/
   not included.</li>
 </ul>
 
+<h2>Machine-readable fields</h2>
+<p>Every numeric field in <code>contracts.json</code>/<code>contracts.csv</code>
+is a plain number — never a range, a "~" prefix, or embedded text.
+<code>fleet_size</code> is a clean integer or empty; where a source
+described it as approximate, that's flagged separately in the boolean
+<code>fleet_size_approx</code> column, and only shown as a "~" prefix in
+the browse page's display (a rendering choice, not a data value).
+<code>amount_usd</code> (or <code>amount_original</code> +
+<code>currency</code> for the two non-USD rows) is likewise a clean
+number or empty — never "up to," never a range, never a parenthetical.
+Every qualifier that would otherwise have been jammed into a number
+(a not-to-exceed ceiling, a combined-scope award, a partial grant, a
+figure that moved across coverage) lives instead in the
+<code>qualifier</code> code and the free-text <code>notes</code> column,
+surfaced in the browse table as the type tag's hover tooltip.</p>
+
 <h2>Per-drone cost</h2>
 <p>Computed as amount &divide; fleet size, rounded to the nearest $10 —
-only where both figures are a clean, disclosed number for a single show.
-Left blank where the amount covers a combined scope (e.g. Destin, FL's
-drone+fireworks package), a partial grant rather than the full contract
-(Culver City, Metamora), an undisclosed fleet size, or a cost figure that
-moved across multiple reports before settling (Shellharbour, Australia).
-Non-USD rows (Shellharbour in AUD, Coventry in GBP) are kept as
-non-US comparables and never mixed into USD figures or a blended
-per-drone average.</p>
+only where both figures are a clean, disclosed number for a single show
+in USD. Left blank where the amount covers a combined scope (Destin,
+FL's drone+fireworks package), a partial grant rather than the full
+contract (Culver City, Metamora), an undisclosed or multi-year-ambiguous
+fleet size (Ocala's renewal), or a non-USD row (Shellharbour in AUD,
+Coventry in GBP — kept as non-US comparables, never mixed into a USD
+per-drone average).</p>
 
 <h2>Indoor/outdoor scope</h2>
 <p>Every row in this record is an outdoor drone light show. Indoor
