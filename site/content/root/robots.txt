@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://skies.sitara.systems/records/drone-show-costs/sitemap.xml
+Sitemap: https://skies.sitara.systems/drone-show-costs/sitemap.xml

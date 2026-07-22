@@ -12,9 +12,9 @@ Directory, and The Indoor Aerial Permitting Record.
 
 ## Key pages
 
-- [Browse the data](https://skies.sitara.systems/records/drone-show-costs/browse/): every sourced contract row, with a link to its public source
-- [Methodology](https://skies.sitara.systems/records/drone-show-costs/methodology/): sourcing rules, what counts as a row, per-drone math
-- [About](https://skies.sitara.systems/records/drone-show-costs/about/): license (CC BY 4.0), rules of the road, refresh cadence
+- [Browse the data](https://skies.sitara.systems/drone-show-costs/browse/): every sourced contract row, with a link to its public source
+- [Methodology](https://skies.sitara.systems/drone-show-costs/methodology/): sourcing rules, what counts as a row, per-drone math
+- [About](https://skies.sitara.systems/drone-show-costs/about/): license (CC BY 4.0), rules of the road, refresh cadence
 
 ## Notes for reuse
 
