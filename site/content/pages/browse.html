@@ -1,0 +1,47 @@
+---
+title: Browse the Data — The Drone Show Cost Record
+description: Every sourced drone show contract row, with a link to its public source. Filter by contract type or search by buyer, location, or vendor.
+url: /browse/
+---
+<div class="breadcrumbs"><a href="/">Home</a> &gt; Browse</div>
+<h1>Browse the data</h1>
+<p class="subtitle">Every row traces to a public source. Filters combine with the search box.</p>
+
+<div class="filters" id="dataFilters">
+  <label>Search
+    <input type="search" data-filter-field="search" data-filter-mode="search" placeholder="Buyer, location, vendor&hellip;">
+  </label>
+  <label>Row type
+    <select data-filter-field="type">
+      <option value="">All types</option>
+[[TYPE_OPTIONS]]
+    </select>
+  </label>
+  <button type="button" data-filter-reset>Reset</button>
+</div>
+<p class="subtitle" id="dataCount">[[TOTAL]] records</p>
+<p class="note">
+  Per-drone cost is computed (amount &divide; fleet size, rounded to the
+  nearest $10) only where both figures are a clean, disclosed number for
+  a single show — left blank for combined-scope contracts, partial
+  grants, undisclosed fleet sizes, or a moving cost figure. See the
+  <a href="/methodology/">methodology page</a>. Full dataset (JSON):
+  <a href="/assets/data/contracts.json">contracts.json</a>.
+</p>
+
+<div class="wrap" style="overflow-x:auto; padding:0;">
+<table class="list" id="dataTable">
+  <thead>
+    <tr><th>Date</th><th>Buyer / event</th><th>Location</th><th>Fleet size</th><th>Amount</th><th>Per drone</th><th>Type</th><th>Vendor</th><th>What's included</th><th>Source</th></tr>
+  </thead>
+  <tbody>
+[[ROWS]]
+  </tbody>
+</table>
+</div>
+<script src="/assets/js/filter.js" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  initTableFilters({ table: "dataTable", filters: "dataFilters", count: "dataCount", label: "records" });
+});
+</script>

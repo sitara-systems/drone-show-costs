@@ -1,0 +1,25 @@
+# The Drone Show Cost Record
+
+> A public-records dataset of outdoor drone light show contract prices —
+> assembled entirely from municipal council minutes, procurement records,
+> and reporting on public agreements. Every row traces to a public source
+> URL. No operator's private pricing appears here.
+
+Published by Sitara Skies (https://skies.sitara.systems/), an aerial show
+design studio and a venture of Sitara Systems (https://sitara.systems/).
+Sibling record to The Show-File Compatibility Matrix, The Fleet Operator
+Directory, and The Indoor Aerial Permitting Record.
+
+## Key pages
+
+- [Browse the data](https://skies.sitara.systems/records/drone-show-costs/browse/): every sourced contract row, with a link to its public source
+- [Methodology](https://skies.sitara.systems/records/drone-show-costs/methodology/): sourcing rules, what counts as a row, per-drone math
+- [About](https://skies.sitara.systems/records/drone-show-costs/about/): license (CC BY 4.0), rules of the road, refresh cadence
+
+## Notes for reuse
+
+This record covers outdoor drone light shows only. Indoor operated aerial
+effects are priced differently and are not represented here — see Sitara
+Skies' operated aerial effects page. Figures are contract/budget amounts as
+published; market-study rows are explicitly labeled as such and are not
+individual contracts.

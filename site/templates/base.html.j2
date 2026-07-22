@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title }}</title>
+<meta name="description" content="{{ page.description }}">
+<link rel="canonical" href="{{ site_url }}{{ page.url }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Drone Show Cost Record">
+<meta property="og:title" content="{{ page.title }}">
+<meta property="og:description" content="{{ page.description }}">
+<meta property="og:url" content="{{ site_url }}{{ page.url }}">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dataset","name":"The Drone Show Cost Record","description":"A public-records dataset of outdoor drone light show contract prices, assembled from municipal council minutes, procurement records, and reporting on public agreements.","url":"{{ site_url }}/","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Sitara Skies","url":"https://skies.sitara.systems/","parentOrganization":{"@type":"Organization","name":"Sitara Systems","url":"https://sitara.systems/"}},"keywords":["drone show cost","drone light show price","per drone cost","outdoor drone show contract"]}
+</script>
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/">The Drone Show Cost Record</a>
+    <nav class="site">
+      <a href="/browse/">Browse</a>
+      <a href="/methodology/">Methodology</a>
+      <a href="/about/">About</a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+{{ content }}
+</main>
+<footer class="site">
+  <div class="wrap">
+    <p>The Drone Show Cost Record is published and maintained by
+    <a href="https://skies.sitara.systems">Sitara Skies</a>, an aerial
+    show design studio and a venture of
+    <a href="https://sitara.systems">Sitara Systems</a>. Data licensed
+    <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>.
+    <a href="/about/">About &amp; rules of the road</a>.</p>
+  </div>
+</footer>
+</body>
+</html>
