@@ -8,6 +8,14 @@ url: /
 actually costs &mdash; council minutes, procurement documents, and news
 coverage of the vote, assembled in one place.</p>
 
+<p class="answer"><strong>Short answer:</strong> in this record, [[CONTRACT_N]] awarded
+public contracts for outdoor drone light shows range from [[CONTRACT_MIN]] to
+[[CONTRACT_MAX]], with a median of [[CONTRACT_MEDIAN]], for fleets of [[FLEET_MIN]] to
+[[FLEET_MAX]] drones. Across the [[PD_N]] rows with a per-drone figure, cost runs
+[[PD_MIN]] to [[PD_MAX]] per drone, with a median of [[PD_MEDIAN]]. Every figure links to
+its public source.</p>
+<p class="updated">Last updated [[UPDATED]].</p>
+
 <p>"What does a drone show cost?" is one of the highest-volume questions a
 producer, venue, or municipality asks before ever picking up the phone
 &mdash; and until now it has been answered nowhere with primary sources.
@@ -17,12 +25,13 @@ No operator's private pricing appears here.</p>
 
 <div class="counts">
   <div class="count"><span class="n">[[TOTAL]]</span><span class="label">sourced rows</span></div>
-  <div class="count"><span class="n">$70–$400</span><span class="label">per-drone range across contracts</span></div>
+  <div class="count"><span class="n">[[PD_MIN]]–[[PD_MAX]]</span><span class="label">per-drone range across contracts</span></div>
 </div>
 
 <h2>Browse</h2>
 <table class="facts">
   <tr><td><a href="/browse/">Browse the data</a></td><td>Every row, with a link to its public source. Filter by contract type or search by buyer/vendor.</td></tr>
+  <tr><td><a href="/assets/data/contracts.csv">Download the data (CSV)</a></td><td>Every row and source link, CC BY 4.0. Also available as <a href="/assets/data/contracts.json">JSON</a>.</td></tr>
   <tr><td><a href="/methodology/">Methodology</a></td><td>Sourcing rules, what counts as a row, how per-drone cost is computed.</td></tr>
 </table>
 
@@ -38,7 +47,10 @@ side-by-side competing bids.</p>
 
 <h2>Outdoor shows only</h2>
 <p>This record covers outdoor drone light shows. Indoor operated aerial
-effects are priced differently and are not represented here &mdash; see
+effects are priced differently and are not represented here. Sitara Skies
+publishes its own prices for
+<a href="https://skies.sitara.systems/operated-aerial-effects/indoor-drone-shows/">indoor
+drone shows in Las Vegas</a>, from $27,500. See also
 Sitara Skies' <a href="https://skies.sitara.systems/operated-aerial-effects/">operated
 aerial effects page</a> and its
 <a href="https://skies.sitara.systems/guides/cost-of-an-operated-aerial-effect/">cost

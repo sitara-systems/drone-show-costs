@@ -12,10 +12,26 @@
 <meta property="og:title" content="{{ page.title }}">
 <meta property="og:description" content="{{ page.description }}">
 <meta property="og:url" content="{{ site_url }}{{ page.url }}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{{ site_url }}/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/assets/css/site.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Dataset","name":"The Drone Show Cost Record","description":"A public-records dataset of outdoor drone light show contract prices, assembled from municipal council minutes, procurement records, and reporting on public agreements.","url":"{{ site_url }}/","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","name":"Sitara Skies","url":"https://skies.sitara.systems/","parentOrganization":{"@type":"Organization","name":"Sitara Systems","url":"https://sitara.systems/"}},"keywords":["drone show cost","drone light show price","per drone cost","outdoor drone show contract"]}
+{"@context":"https://schema.org","@type":"Dataset","name":"The Drone Show Cost Record","description":"A public-records dataset of outdoor drone light show contract prices, assembled from municipal council minutes, procurement records, and reporting on public agreements.","url":"{{ site_url }}/","license":"https://creativecommons.org/licenses/by/4.0/","creator":{"@type":"Organization","@id":"https://skies.sitara.systems/#organization","name":"Sitara Skies","url":"https://skies.sitara.systems/"},"dateModified":"{{ updated }}","isAccessibleForFree":true,"spatialCoverage":"United States","distribution":[{"@type":"DataDownload","encodingFormat":"text/csv","contentUrl":"{{ site_url }}/assets/data/contracts.csv"},{"@type":"DataDownload","encodingFormat":"application/json","contentUrl":"{{ site_url }}/assets/data/contracts.json"}],"keywords":["drone show cost","drone light show price","per drone cost","outdoor drone show contract"]}
+</script>
+<!-- GA4: same property as skies.sitara.systems and sitara.systems; skipped on local previews. -->
+<script>
+  (function () {
+    var h = location.hostname;
+    if (location.protocol === "file:" || h === "" || h === "localhost" || h === "127.0.0.1" || h === "[::1]" || /\.localhost$/.test(h)) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=G-YK22BRNLFM";
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", "G-YK22BRNLFM");
+  })();
 </script>
 </head>
 <body>
@@ -36,7 +52,7 @@
   <div class="wrap">
     <p>The Drone Show Cost Record is published and maintained by
     <a href="https://skies.sitara.systems">Sitara Skies</a>, an aerial
-    show design studio and a venture of
+    show design studio and an affiliate of
     <a href="https://sitara.systems">Sitara Systems</a>. Data licensed
     <a href="https://creativecommons.org/licenses/by/4.0/legalcode">CC BY 4.0</a>.
     <a href="/about/">About &amp; rules of the road</a>.</p>

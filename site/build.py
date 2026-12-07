@@ -127,7 +127,7 @@ def build(out_dir: Path) -> list[dict]:
 
     for page in pages:
         html = base.render(page=page, content=page["content"], site_url=SITE_URL,
-                           noindex=NOINDEX)
+                           noindex=NOINDEX, updated=substitutions.get("[[UPDATED]]", ""))
         if BASE:
             html = base_prefix_re.sub(f'\\1="{BASE}/', html)
         dest = out_path(out_dir, page["url"])
@@ -138,7 +138,7 @@ def build(out_dir: Path) -> list[dict]:
                     ignore=shutil.ignore_patterns("_*"))
 
     entries = "\n".join(
-        f"  <url><loc>{SITE_URL}{p['url']}</loc></url>"
+        f"  <url><loc>{SITE_URL}{p['url']}</loc><lastmod>{substitutions.get('[[UPDATED]]', '')}</lastmod></url>"
         for p in pages if p["url"] != "/404/"
     )
     (out_dir / "sitemap.xml").write_text(

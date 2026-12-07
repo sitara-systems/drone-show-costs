@@ -15,6 +15,9 @@ from __future__ import annotations
 import csv
 import html
 import json
+import shutil
+import statistics
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -118,12 +121,56 @@ def render_type_options(rows: list[dict]) -> str:
     )
 
 
+def data_updated() -> str:
+    """Date the data last changed: the git commit date of contracts.csv,
+    else the newest accessed_date in the file. Feeds the visible "Last
+    updated" line, Dataset dateModified and sitemap lastmod."""
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", "data/contracts.csv"],
+                             cwd=DATA_DIR.parent, capture_output=True, text=True, timeout=20)
+        if out.returncode == 0 and out.stdout.strip():
+            return out.stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        pass
+    return max(r["accessed_date"] for r in read_contracts())
+
+
+def _usd(n: float) -> str:
+    return f"${int(round(n)):,}"
+
+
+def answer_substitutions(rows: list[dict]) -> dict:
+    """The direct answer at the top of the home page, computed from the
+    record's own rows so it can never drift from the data. Uses awarded
+    contracts only (qualifier == "contract") for the price range, and every
+    USD row with a per-drone figure for the per-drone median."""
+    contracts = [r for r in rows if r["qualifier"] == "contract" and r["currency"] == "USD" and r["amount_usd"]]
+    amounts = [r["amount_usd"] for r in contracts]
+    fleets = [r["fleet_size"] for r in contracts if r["fleet_size"]]
+    per_drone = [r["per_drone_usd"] for r in rows if r["currency"] == "USD" and r["per_drone_usd"]]
+    return {
+        "[[CONTRACT_N]]": str(len(contracts)),
+        "[[CONTRACT_MIN]]": _usd(min(amounts)),
+        "[[CONTRACT_MAX]]": _usd(max(amounts)),
+        "[[CONTRACT_MEDIAN]]": _usd(statistics.median(amounts)),
+        "[[FLEET_MIN]]": f"{min(fleets):,}",
+        "[[FLEET_MAX]]": f"{max(fleets):,}",
+        "[[PD_N]]": str(len(per_drone)),
+        "[[PD_MEDIAN]]": _usd(statistics.median(per_drone)),
+        "[[PD_MIN]]": _usd(min(per_drone)),
+        "[[PD_MAX]]": _usd(max(per_drone)),
+        "[[UPDATED]]": data_updated(),
+    }
+
+
 def build_substitutions() -> dict:
     rows = read_contracts()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     (OUT_DIR / "contracts.json").write_text(
         json.dumps(rows, indent=1), encoding="utf-8")
+    shutil.copy2(DATA_DIR / "contracts.csv", OUT_DIR / "contracts.csv")
     return {
+        **answer_substitutions(rows),
         "[[ROWS]]": render_rows(rows),
         "[[TYPE_OPTIONS]]": render_type_options(rows),
         "[[TOTAL]]": str(len(rows)),
